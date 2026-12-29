@@ -89,6 +89,7 @@ body {
   padding-bottom: 108px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -145,10 +146,20 @@ button, input, textarea, select {
   gap: 12px;
   margin: 0 -16px 8px;
   padding: 12px 16px;
-  background: rgba(246, 244, 239, 0.86);
+}
+.topbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -50vw;
+  right: -50vw;
+  z-index: -1;
+  background: rgba(246, 244, 239, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(230, 224, 212, 0.85);
+  border-bottom: 1px solid rgba(230, 224, 212, 0.9);
+  pointer-events: none;
 }
 
 .brand {
@@ -885,6 +896,12 @@ button, input, textarea, select {
   overflow-x: auto;
   padding: 10px 2px 6px;
   scrollbar-width: none;
+}
+@media (min-width: 680px) {
+  .chips.subjbar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 .chips::-webkit-scrollbar {
   display: none;
@@ -1957,9 +1974,9 @@ html[data-theme="dark"] body::before {
     radial-gradient(ellipse 50% 35% at 8% 4%, rgba(235, 176, 71, 0.08), transparent 65%);
 }
 
-html[data-theme="dark"] .topbar {
-  background: rgba(13, 17, 23, 0.86);
-  border-bottom-color: rgba(37, 48, 60, 0.9);
+html[data-theme="dark"] .topbar::before {
+  background: rgba(13, 17, 23, 0.88);
+  border-bottom-color: rgba(37, 48, 60, 0.92);
 }
 
 html[data-theme="dark"] .hero {
